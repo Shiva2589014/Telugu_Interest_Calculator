@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <title>వడ్డీ లెక్కింపు యాప్</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Telugu Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Noto Sans Telugu', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-cover bg-center flex items-center justify-center"
+      style="background-image: url('https://images.unsplash.com/photo-1604594849809-dfedbc827105?q=80&w=1470');">
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/50"></div>
+
+  <!-- Card -->
+  <div class="relative bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl 
+              p-8 w-full max-w-xl animate-fadeIn">
+
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png"
+           class="w-20 mx-auto mb-3 animate-bounce">
+      <h1 class="text-3xl font-bold text-indigo-800">
+        సాధారణ వడ్డీ లెక్కింపు
+      </h1>
+      <p class="text-gray-700 mt-1">
+        ₹100కి నెలకు వడ్డీ ఆధారంగా
+      </p>
+    </div>
+
+    <!-- Inputs -->
+    <div class="space-y-4">
+
+      <div>
+        <label class="font-semibold text-gray-800">అసలు మొత్తం (₹)</label>
+        <input id="amount" type="number"
+          class="w-full mt-1 p-3 rounded-xl border border-gray-300
+                 focus:ring-2 focus:ring-indigo-400 outline-none"
+          placeholder="ఉదా: 50000">
+      </div>
+
+      <div>
+        <label class="font-semibold text-gray-800">వడ్డీ రేటు (₹ / 100కి నెలకు)</label>
+        <input id="rate" type="number"
+          class="w-full mt-1 p-3 rounded-xl border border-gray-300
+                 focus:ring-2 focus:ring-indigo-400 outline-none"
+          placeholder="ఉదా: 2">
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <label class="font-semibold text-gray-800">సంవత్సరాలు</label>
+          <input id="years" type="number" value="0"
+            class="w-full mt-1 p-3 rounded-xl border border-gray-300">
+        </div>
+        <div>
+          <label class="font-semibold text-gray-800">నెలలు</label>
+          <input id="months" type="number" value="0"
+            class="w-full mt-1 p-3 rounded-xl border border-gray-300">
+        </div>
+        <div>
+          <label class="font-semibold text-gray-800">రోజులు</label>
+          <input id="days" type="number" value="0"
+            class="w-full mt-1 p-3 rounded-xl border border-gray-300">
+        </div>
+      </div>
+
+      <!-- Button -->
+      <button onclick="calculateInterest()"
+        class="w-full mt-4 bg-gradient-to-r from-indigo-600 to-purple-600
+               text-white font-bold py-3 rounded-xl
+               hover:scale-105 transition transform shadow-lg">
+        వడ్డీ లెక్కించండి
+      </button>
+    </div>
+
+    <!-- Result -->
+    <div id="result" class="mt-6 text-center hidden animate-fadeIn">
+      <p class="text-green-700 text-2xl font-bold">
+        మొత్తం వడ్డీ: ₹<span id="interest"></span>
+      </p>
+      <p class="text-blue-700 text-xl font-semibold mt-1">
+        చెల్లించాల్సిన మొత్తం: ₹<span id="total"></span>
+      </p>
+    </div>
+
+  </div>
+
+<script>
+function calculateInterest() {
+
+  let amount = parseFloat(document.getElementById("amount").value);
+  let rate = parseFloat(document.getElementById("rate").value);
+  let years = parseFloat(document.getElementById("years").value) || 0;
+  let months = parseFloat(document.getElementById("months").value) || 0;
+  let days = parseFloat(document.getElementById("days").value) || 0;
+
+  if (isNaN(amount) || isNaN(rate)) {
+    alert("దయచేసి అన్ని వివరాలు నమోదు చేయండి");
+    return;
+  }
+
+  let totalMonths = (years * 12) + months + (days / 30);
+  let interest = (amount / 100) * rate * totalMonths;
+  let total = amount + interest;
+
+  document.getElementById("interest").innerText = interest.toFixed(2);
+  document.getElementById("total").innerText = total.toFixed(2);
+  document.getElementById("result").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
